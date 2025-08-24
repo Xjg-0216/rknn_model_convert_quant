@@ -1,0 +1,26 @@
+# 模型名称
+exp_name: "u2net"
+# 是否量化
+do_quant: true
+# 是否打印详细日志
+verbose: false
+# 量化数据集路径，do_quant为False时不做量化
+dataset_path: "/workspace/datasets/sky_img_paths.txt"
+# 输入模型路径 onnx
+model_path: "/workspace/onnx_model/skyseg_extract.onnx"
+# 输出模型路径 rknn
+output_rknn_path: "model/skyseg_extract_int8.rknn"   
+# 目标平台
+platform: "rk3588"
+
+# 预处理参数
+mean_values: [0.485, 0.456, 0.406]
+std_values: [0.229, 0.224, 0.225]
+
+# 精度分析配置
+accuracy_analysis:
+  enable: false
+  input_img_path:
+    - "/home/xujg/code/rknn_model_convert_quant/datasets/sky_seg_quant_dataset/0bUJGgRWu9BI8dWGe9QA.jpg"
+  output_dir: "snapshot_int8_demo"
+  target: "rk3588" # 模拟器时为None
